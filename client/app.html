@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bangalore Home Price Prediction</title>
+    <link rel="stylesheet" href="app.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="background-overlay"></div>
+
+    <main class="card">
+      <h1>Bangalore Home Price Estimator</h1>
+      <p class="subtitle">Enter property details to estimate market value</p>
+
+      <form id="price-form">
+        <div class="form-group">
+          <label for="uiSqft">Area (Square Feet)</label>
+          <input
+            type="number"
+            id="uiSqft"
+            name="Squareft"
+            value="1000"
+            min="300"
+            step="10"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>BHK</label>
+          <div class="switch-field">
+            <input type="radio" id="radio-bhk-1" name="uiBHK" value="1" />
+            <label for="radio-bhk-1">1</label>
+            <input
+              type="radio"
+              id="radio-bhk-2"
+              name="uiBHK"
+              value="2"
+              checked
+            />
+            <label for="radio-bhk-2">2</label>
+            <input type="radio" id="radio-bhk-3" name="uiBHK" value="3" />
+            <label for="radio-bhk-3">3</label>
+            <input type="radio" id="radio-bhk-4" name="uiBHK" value="4" />
+            <label for="radio-bhk-4">4</label>
+            <input type="radio" id="radio-bhk-5" name="uiBHK" value="5" />
+            <label for="radio-bhk-5">5</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Bathrooms</label>
+          <div class="switch-field">
+            <input
+              type="radio"
+              id="radio-bath-1"
+              name="uiBathrooms"
+              value="1"
+            />
+            <label for="radio-bath-1">1</label>
+            <input
+              type="radio"
+              id="radio-bath-2"
+              name="uiBathrooms"
+              value="2"
+              checked
+            />
+            <label for="radio-bath-2">2</label>
+            <input
+              type="radio"
+              id="radio-bath-3"
+              name="uiBathrooms"
+              value="3"
+            />
+            <label for="radio-bath-3">3</label>
+            <input
+              type="radio"
+              id="radio-bath-4"
+              name="uiBathrooms"
+              value="4"
+            />
+            <label for="radio-bath-4">4</label>
+            <input
+              type="radio"
+              id="radio-bath-5"
+              name="uiBathrooms"
+              value="5"
+            />
+            <label for="radio-bath-5">5</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="uiLocations">Location</label>
+          <select id="uiLocations" required>
+            <option value="" disabled selected>Loading locations...</option>
+          </select>
+        </div>
+
+        <button type="submit" class="submit-btn">Estimate Price</button>
+      </form>
+
+      <div id="uiEstimatedPrice" class="result-box hidden">
+        <span class="result-label">Estimated Price</span>
+        <h2 id="priceText">--</h2>
+      </div>
+    </main>
+  </body>
+</html>
